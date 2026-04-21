@@ -1,0 +1,825 @@
+[
+  {
+    "id": "START",
+    "parentId": null,
+    "type": "start",
+    "text": "Good evening. Take a breath.\n\nThis is 5 minutes — just you and your day. No right answers. No wrong paths.\n\nLet's look at what actually happened.",
+    "options": [],
+    "routes": [],
+    "target": "A1_Q1",
+    "signal": null
+  },
+
+  {
+    "id": "A1_Q1",
+    "parentId": "START",
+    "type": "question",
+    "text": "If today had a weather report, what would it be?",
+    "options": [
+      "Sunny — things mostly clicked",
+      "Variable — good patches, rough patches",
+      "Overcast — felt heavy throughout",
+      "Stormy — genuinely difficult"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_D1",
+    "parentId": "A1_Q1",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A1_Q1",
+          "answer_in": ["Sunny — things mostly clicked", "Variable — good patches, rough patches"]
+        },
+        "target": "A1_Q2_POS",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A1_Q1",
+          "answer_in": ["Overcast — felt heavy throughout", "Stormy — genuinely difficult"]
+        },
+        "target": "A1_Q2_NEG",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_Q2_POS",
+    "parentId": "A1_D1",
+    "type": "question",
+    "text": "A {A1_Q1.answer} kind of day. When something worked today, what do you think actually made it work?",
+    "options": [
+      "I had thought it through or prepared in advance",
+      "I adapted when the original plan didn't hold",
+      "The right people showed up and we pulled together",
+      "Honestly, it just happened to come together"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_Q2_NEG",
+    "parentId": "A1_D1",
+    "type": "question",
+    "text": "A {A1_Q1.answer} kind of day. When things got difficult, where did most of your attention go?",
+    "options": [
+      "What I could still actually do about it",
+      "What others should have handled differently",
+      "How poorly timed or unfair the whole situation was",
+      "Just getting through without making it worse"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_D2_POS",
+    "parentId": "A1_Q2_POS",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A1_Q2_POS",
+          "answer_in": [
+            "I had thought it through or prepared in advance",
+            "I adapted when the original plan didn't hold"
+          ]
+        },
+        "target": "A1_Q3_INTERNAL",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A1_Q2_POS",
+          "answer_in": [
+            "The right people showed up and we pulled together",
+            "Honestly, it just happened to come together"
+          ]
+        },
+        "target": "A1_Q3_SOFT",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_D2_NEG",
+    "parentId": "A1_Q2_NEG",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A1_Q2_NEG",
+          "answer_in": [
+            "What I could still actually do about it",
+            "Just getting through without making it worse"
+          ]
+        },
+        "target": "A1_Q3_INTERNAL",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A1_Q2_NEG",
+          "answer_in": [
+            "What others should have handled differently",
+            "How poorly timed or unfair the whole situation was"
+          ]
+        },
+        "target": "A1_Q3_EXTERNAL",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_Q3_INTERNAL",
+    "parentId": null,
+    "type": "question",
+    "text": "Think of the one moment today where you had the most influence — however small. What did you actually do?",
+    "options": [
+      "Made a call others were avoiding or deferring",
+      "Changed my approach when the first one wasn't working",
+      "Stayed steady when things got tense around me",
+      "Asked for what I needed instead of waiting"
+    ],
+    "routes": [],
+    "target": "A1_R_STRONG",
+    "signal": "axis1:internal"
+  },
+
+  {
+    "id": "A1_Q3_SOFT",
+    "parentId": null,
+    "type": "question",
+    "text": "You mentioned others or timing. Strip those away for a second — what did *you* specifically bring today?",
+    "options": [
+      "A clear head when things got complicated",
+      "Consistency that others could rely on",
+      "A specific judgment call or skill",
+      "Honestly, I'm not sure I stood out much today"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_D3_SOFT",
+    "parentId": "A1_Q3_SOFT",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A1_Q3_SOFT",
+          "answer_in": [
+            "A clear head when things got complicated",
+            "Consistency that others could rely on",
+            "A specific judgment call or skill"
+          ]
+        },
+        "target": "A1_R_MILD",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A1_Q3_SOFT",
+          "answer_in": ["Honestly, I'm not sure I stood out much today"]
+        },
+        "target": "A1_R_MILD",
+        "default": false
+      }
+    ],
+    "target": "A1_R_MILD",
+    "signal": null
+  },
+
+  {
+    "id": "A1_Q3_EXTERNAL",
+    "parentId": null,
+    "type": "question",
+    "text": "Even on a day where others had the wheel — there's usually one small moment of choice in there. Looking back now, can you find yours?",
+    "options": [
+      "Yes — I chose how I responded even if I couldn't change the situation",
+      "Maybe — I can see one or two small moves in hindsight",
+      "I did what felt obvious in the moment; I'm not sure it was a real choice",
+      "Honestly, I was mostly in reaction mode today"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_D3_EXT",
+    "parentId": "A1_Q3_EXTERNAL",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A1_Q3_EXTERNAL",
+          "answer_in": [
+            "Yes — I chose how I responded even if I couldn't change the situation",
+            "Maybe — I can see one or two small moves in hindsight"
+          ]
+        },
+        "target": "A1_R_MILD",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A1_Q3_EXTERNAL",
+          "answer_in": [
+            "I did what felt obvious in the moment; I'm not sure it was a real choice",
+            "Honestly, I was mostly in reaction mode today"
+          ]
+        },
+        "target": "A1_R_EXTERNAL",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A1_R_STRONG",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You stayed at the helm today — not by controlling everything, but by keeping your hand on *something*. That consistency is how agency becomes a default rather than an effort. It compounds quietly.",
+    "options": [],
+    "routes": [],
+    "target": "BRIDGE_1_2",
+    "signal": "axis1:internal"
+  },
+
+  {
+    "id": "A1_R_MILD",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You saw your hand in things — even if it felt small. That noticing is where the skill lives. The next moment of choice will surface a little sooner because you looked for this one.",
+    "options": [],
+    "routes": [],
+    "target": "BRIDGE_1_2",
+    "signal": "axis1:mixed"
+  },
+
+  {
+    "id": "A1_R_EXTERNAL",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Some days the current is real and strong — and not every rough day is a personal failure of agency. But here's what's worth holding: even in a day where you were mostly reacting, you made *some* call. Finding it — even now, after the fact — is how you shrink the gap next time.",
+    "options": [],
+    "routes": [],
+    "target": "BRIDGE_1_2",
+    "signal": "axis1:external"
+  },
+
+  {
+    "id": "BRIDGE_1_2",
+    "parentId": null,
+    "type": "bridge",
+    "text": "Now let's shift the lens — from how you handled the day to what you gave in it.",
+    "options": [],
+    "routes": [],
+    "target": "A2_Q1",
+    "signal": null
+  },
+
+  {
+    "id": "A2_Q1",
+    "parentId": "BRIDGE_1_2",
+    "type": "question",
+    "text": "Think of one person you interacted with today. Which best describes what you brought to that exchange?",
+    "options": [
+      "I helped them with something and asked for nothing back",
+      "We traded — both gave something, both got something",
+      "I was mostly looking for something from them",
+      "I was going through the motions, not really present"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_D1",
+    "parentId": "A2_Q1",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A2_Q1",
+          "answer_in": [
+            "I helped them with something and asked for nothing back",
+            "We traded — both gave something, both got something"
+          ]
+        },
+        "target": "A2_Q2_CONTRIB",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A2_Q1",
+          "answer_in": [
+            "I was mostly looking for something from them",
+            "I was going through the motions, not really present"
+          ]
+        },
+        "target": "A2_Q2_ENTITLE",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_Q2_CONTRIB",
+    "parentId": "A2_D1",
+    "type": "question",
+    "text": "Good. Now the harder question: did you want recognition for what you gave?",
+    "options": [
+      "No — it felt natural, I didn't need it noticed",
+      "A little — I noticed I was hoping someone would see it",
+      "Yes — and I felt slightly stung when it wasn't acknowledged",
+      "I genuinely don't think about credit while I'm doing things"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_Q2_ENTITLE",
+    "parentId": "A2_D1",
+    "type": "question",
+    "text": "That's honest. When you think about what you *received* today — recognition, credit, resources, visibility — how did it feel against what you were expecting?",
+    "options": [
+      "About what I expected",
+      "Less than I felt I deserved",
+      "I didn't really think about what I was owed",
+      "More than I expected, actually"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_D2_CONTRIB",
+    "parentId": "A2_Q2_CONTRIB",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A2_Q2_CONTRIB",
+          "answer_in": [
+            "No — it felt natural, I didn't need it noticed",
+            "I genuinely don't think about credit while I'm doing things"
+          ]
+        },
+        "target": "A2_Q3_CONTRIB",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A2_Q2_CONTRIB",
+          "answer_in": [
+            "A little — I noticed I was hoping someone would see it",
+            "Yes — and I felt slightly stung when it wasn't acknowledged"
+          ]
+        },
+        "target": "A2_Q3_BLEND",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_D2_ENTITLE",
+    "parentId": "A2_Q2_ENTITLE",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A2_Q2_ENTITLE",
+          "answer_in": [
+            "About what I expected",
+            "I didn't really think about what I was owed"
+          ]
+        },
+        "target": "A2_Q3_BLEND",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A2_Q2_ENTITLE",
+          "answer_in": [
+            "Less than I felt I deserved",
+            "More than I expected, actually"
+          ]
+        },
+        "target": "A2_Q3_ENTITLE",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_Q3_CONTRIB",
+    "parentId": null,
+    "type": "question",
+    "text": "When you helped someone today without expecting anything — what was actually driving that?",
+    "options": [
+      "It's just what good work looks like to me",
+      "I know contribution tends to come back around eventually",
+      "I genuinely wanted them to succeed, not just the task",
+      "More instinct than intention — I'm not sure I can name it"
+    ],
+    "routes": [],
+    "target": "A2_R_CONTRIB",
+    "signal": "axis2:contribution"
+  },
+
+  {
+    "id": "A2_Q3_BLEND",
+    "parentId": null,
+    "type": "question",
+    "text": "If you had to be honest: today, where was more of your mental energy — what you were giving, or what you were getting?",
+    "options": [
+      "Giving — I was focused on what I could contribute",
+      "Getting — recognition, credit, progress, resources",
+      "Roughly even — both were on my mind",
+      "Neither — I was just trying to survive the day"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_D3_BLEND",
+    "parentId": "A2_Q3_BLEND",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A2_Q3_BLEND",
+          "answer_in": [
+            "Giving — I was focused on what I could contribute"
+          ]
+        },
+        "target": "A2_R_CONTRIB",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A2_Q3_BLEND",
+          "answer_in": [
+            "Getting — recognition, credit, progress, resources",
+            "Roughly even — both were on my mind",
+            "Neither — I was just trying to survive the day"
+          ]
+        },
+        "target": "A2_R_BLEND",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_Q3_ENTITLE",
+    "parentId": null,
+    "type": "question",
+    "text": "When the recognition didn't land — or resources fell short of what felt fair — what did you do with that feeling?",
+    "options": [
+      "Talked to someone to process it, then moved forward",
+      "Quietly worked harder to be more visible",
+      "Let it sit and affect my energy for the rest of the day",
+      "Tried to figure out what I could actually influence about it"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_D3_ENTITLE",
+    "parentId": "A2_Q3_ENTITLE",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A2_Q3_ENTITLE",
+          "answer_in": [
+            "Talked to someone to process it, then moved forward",
+            "Tried to figure out what I could actually influence about it"
+          ]
+        },
+        "target": "A2_R_BLEND",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A2_Q3_ENTITLE",
+          "answer_in": [
+            "Quietly worked harder to be more visible",
+            "Let it sit and affect my energy for the rest of the day"
+          ]
+        },
+        "target": "A2_R_ENTITLE",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A2_R_CONTRIB",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You leaned toward giving today — and that's not naivety, it's a structural choice about the kind of person you want to be in a room. People who operate from contribution build more trust, attract more interesting problems, and tend to find more meaning in the same work. That compounds too.",
+    "options": [],
+    "routes": [],
+    "target": "BRIDGE_2_3",
+    "signal": "axis2:contribution"
+  },
+
+  {
+    "id": "A2_R_BLEND",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Today was a mix — some giving, some looking for a return. That's honest, and probably accurate for most days. The useful question isn't 'was I purely contribution-oriented?' It's: when you noticed the energy shift toward receiving, could you see it happening?",
+    "options": [],
+    "routes": [],
+    "target": "BRIDGE_2_3",
+    "signal": "axis2:blend"
+  },
+
+  {
+    "id": "A2_R_ENTITLE",
+    "parentId": null,
+    "type": "reflection",
+    "text": "There's something honest in tracking the gap between what you gave and what you got — organizations often do under-acknowledge people, and that's real. But here's the cost: the mental energy spent measuring that gap is energy not spent on the work itself. This isn't about lowering your expectations. It's about where you spend the attention you actually control.",
+    "options": [],
+    "routes": [],
+    "target": "BRIDGE_2_3",
+    "signal": "axis2:entitlement"
+  },
+
+  {
+    "id": "BRIDGE_2_3",
+    "parentId": null,
+    "type": "bridge",
+    "text": "You've looked at how you handled today and what you gave in it. One last lens: how far did your concern actually reach?",
+    "options": [],
+    "routes": [],
+    "target": "A3_Q1",
+    "signal": null
+  },
+
+  {
+    "id": "A3_Q1",
+    "parentId": "BRIDGE_2_3",
+    "type": "question",
+    "text": "When today's hardest moment was happening — who were you most aware of?",
+    "options": [
+      "Mostly just myself — my stress, my load, my goals",
+      "My immediate team — we were all in it together",
+      "A specific colleague who seemed to be struggling more than me",
+      "The larger picture — what we're all working toward"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A3_D1",
+    "parentId": "A3_Q1",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A3_Q1",
+          "answer_in": ["Mostly just myself — my stress, my load, my goals"]
+        },
+        "target": "A3_Q2_NARROW",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A3_Q1",
+          "answer_in": [
+            "My immediate team — we were all in it together",
+            "A specific colleague who seemed to be struggling more than me",
+            "The larger picture — what we're all working toward"
+          ]
+        },
+        "target": "A3_Q2_WIDE",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A3_Q2_NARROW",
+    "parentId": "A3_D1",
+    "type": "question",
+    "text": "That makes sense — your own stress has first claim on your attention. Now: was there anyone else in your day whose experience you actually *noticed*, even briefly?",
+    "options": [
+      "Yes — someone was clearly having a hard time and I registered it",
+      "Sort of — I was vaguely aware but couldn't hold it alongside my own",
+      "No — I was too stretched to look beyond myself",
+      "I didn't have the bandwidth even to check"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A3_Q2_WIDE",
+    "parentId": "A3_D1",
+    "type": "question",
+    "text": "You held others in mind today. When you noticed them — what did you actually do with that awareness?",
+    "options": [
+      "I acted — checked in, helped, or adjusted my approach",
+      "I held it but didn't act — I wasn't sure what to do",
+      "I made a mental note to follow up later",
+      "Nothing, but I felt better knowing I'd at least noticed"
+    ],
+    "routes": [],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A3_D2_NARROW",
+    "parentId": "A3_Q2_NARROW",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A3_Q2_NARROW",
+          "answer_in": [
+            "Yes — someone was clearly having a hard time and I registered it",
+            "Sort of — I was vaguely aware but couldn't hold it alongside my own"
+          ]
+        },
+        "target": "A3_R_EMERGING",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A3_Q2_NARROW",
+          "answer_in": [
+            "No — I was too stretched to look beyond myself",
+            "I didn't have the bandwidth even to check"
+          ]
+        },
+        "target": "A3_R_SELF",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A3_D2_WIDE",
+    "parentId": "A3_Q2_WIDE",
+    "type": "decision",
+    "text": null,
+    "options": [],
+    "routes": [
+      {
+        "condition": {
+          "node": "A3_Q2_WIDE",
+          "answer_in": ["I acted — checked in, helped, or adjusted my approach"]
+        },
+        "target": "A3_R_ALTRO",
+        "default": false
+      },
+      {
+        "condition": {
+          "node": "A3_Q2_WIDE",
+          "answer_in": [
+            "I held it but didn't act — I wasn't sure what to do",
+            "I made a mental note to follow up later",
+            "Nothing, but I felt better knowing I'd at least noticed"
+          ]
+        },
+        "target": "A3_R_EMERGING",
+        "default": false
+      }
+    ],
+    "target": null,
+    "signal": null
+  },
+
+  {
+    "id": "A3_R_ALTRO",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You saw someone and moved toward them — even with your own load. That's not always possible, and not always the right call. But when it is, it does something for the person *and* for you: it connects your work to something larger than the task. That's where most people find meaning — not in the task itself, but in who it's for.",
+    "options": [],
+    "routes": [],
+    "target": "SUMMARY",
+    "signal": "axis3:altrocentric"
+  },
+
+  {
+    "id": "A3_R_EMERGING",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You noticed — and that's the first step. Awareness precedes action; you can't move toward what you haven't seen. Not every day has bandwidth for both, and that's fine. The fact that someone else's reality made it through your own stress is worth something.",
+    "options": [],
+    "routes": [],
+    "target": "SUMMARY",
+    "signal": "axis3:emerging"
+  },
+
+  {
+    "id": "A3_R_SELF",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Today was a self-focused day — and maybe it needed to be. You can't extend concern outward when the tank is empty. The question for tomorrow: when you have a little more room, is there one person you could look in on? Just one.",
+    "options": [],
+    "routes": [],
+    "target": "SUMMARY",
+    "signal": "axis3:selfcentric"
+  },
+
+  {
+    "id": "SUMMARY",
+    "parentId": null,
+    "type": "summary",
+    "text": "{DYNAMIC_SUMMARY}",
+    "options": [],
+    "routes": [],
+    "target": "END",
+    "signal": null
+  },
+
+  {
+    "id": "END",
+    "parentId": "SUMMARY",
+    "type": "end",
+    "text": "See you tomorrow.",
+    "options": [],
+    "routes": [],
+    "target": null,
+    "signal": null
+  }
+]
