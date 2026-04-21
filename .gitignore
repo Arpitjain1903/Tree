@@ -1,0 +1,6 @@
+.agent/
+.gemini/
+.gsd/
+adapters/
+docs/
+scripts/
